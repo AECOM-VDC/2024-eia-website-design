@@ -20,7 +20,11 @@
       }
       .container {
         width: 100vw;
-        height: 100vh;
+        /* 卡片高度随内容自适应：iframe 尺寸由 3DVista 项目固定（如 320x560），
+           这里不能用 100vh 撑满，否则内容较短时 legend 下方会留出大片白底空白 */
+        height: auto;
+        min-height: fit-content;
+        max-height: 90vh;
         display: flex;
         flex-direction: column;
         background-color: rgba(255, 255, 255, 0.85);
@@ -188,8 +192,7 @@
             <!-- <div>viii. 4<sup>th</sup> Highest 10 min Ave. SO<sub>2</sub>;</div>
             <div>ix. 4<sup>th</sup> Highest Daily Ave. SO<sub>2</sub>;</div> -->
           </div>
-        </div>
-        <br/><br/><br/><br/><br/>
+        </div>        
         <!-- <div id="remark" style="width: 100%">
           <p
             style="
