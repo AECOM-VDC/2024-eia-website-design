@@ -237,12 +237,12 @@
         >
           Unmitigated
         </button>
-        <!-- <button id="PrevailingBtn" class="button" onclick="prevailedFunction()">
+        <button id="PrevailingBtn" class="button" onclick="prevailedFunction()">
           Prevailing
-        </button> -->
-        <!-- <button id="WPAYBtn" class="button" onclick="wpayFunction()">
+        </button>
+        <button id="WPAYBtn" class="button" onclick="wpayFunction()">
           Without Project at Assessment Year
-        </button> -->
+        </button>
         <hr />
         <div class="legend">
           <div id="legendTitle">Legend</div>
@@ -339,6 +339,9 @@
           }
         }
       }
+
+       
+
 
       //function to toggle the button
       function toggleButton(btn) {
@@ -476,8 +479,8 @@
       const allBtnIds = [
         "mitigatedBtn",
         "unmitigatedBtn",
-        //"PrevailingBtn",
-        //"WPAYBtn",
+        "PrevailingBtn",
+        "WPAYBtn",
       ];
 
       /**
@@ -598,7 +601,10 @@
 
         MySetVizByTags(["switch_state_noise"], false, 0);
         MySetVizByTags(["switch_state_air"], false, 0);
+        MySetVizByTags(["state_0_noise"], true, 0);
         try {
+          // MySetVizByTags(["noise_panel"], false, 0);
+          // MySetVizByTags(["state_0"], true, 0);
           rp.getComponentByName("NoiseStateSwitch").set("visible", false);
           rp.getComponentByName("AirStateSwitch").set("visible", false);
         } catch (e) {}
@@ -617,6 +623,8 @@
         }
       }
 
+       
+
       function MySetVizByTags(tags, visibility, delay) {
         if (!rp) return; // Skip in local preview mode
         rp.setOverlaysVisibilityByTags(
@@ -627,6 +635,9 @@
           delay,
         );
       }
+
+      // Run on page load
+      MySetVizByTags(["state_0_noise"], false, 0);
     </script>
   </body>
 </html>
